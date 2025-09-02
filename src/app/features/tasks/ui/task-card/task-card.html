@@ -1,0 +1,29 @@
+<div class="border rounded p-4 flex items-start gap-3">
+  <div class="flex-1">
+    <div class="text-lg font-semibold leading-snug">{{ task()?.title }}</div>
+    @if (task()?.dueDate) {
+    <div class="text-xs text-neutral-600 mt-0.5">
+      Due: {{ task()?.dueDate | date : 'yyyy-MM-dd' }}
+    </div>
+    } @if (task()?.description) {
+    <div class="text-sm text-neutral-700 mt-2">{{ task()?.description }}</div>
+    }
+    <div class="text-sm mt-3 flex flex-wrap gap-x-4 gap-y-1 text-neutral-700">
+      @if (task()?.projectId !== undefined) { <span>Project: {{ task()?.projectId }}</span> } @if
+      (task()?.assignee) { <span>Assignee: {{ task()?.assignee }}</span> } @if (task()?.priority) {
+      <span>Priority: {{ task()?.priority }}</span> } @if (task()?.category) {
+      <span>Category: {{ task()?.category }}</span> } @if (task()?.status) {
+      <span>Status: {{ task()?.status | taskStatusLabel }}</span> }
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <button class="px-3 py-1 rounded border hover:bg-neutral-100" (click)="onEdit()">Edit</button>
+    <button
+      class="px-3 py-1 rounded border border-red-600 text-red-600 hover:bg-red-50"
+      (click)="onDelete()"
+    >
+      Delete
+    </button>
+  </div>
+</div>

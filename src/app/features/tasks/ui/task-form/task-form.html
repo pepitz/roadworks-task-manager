@@ -9,18 +9,61 @@
     <textarea class="border rounded px-3 py-2" rows="3" formControlName="description"></textarea>
   </div>
 
-  <div class="flex flex-col gap-1">
-    <label class="text-sm">Status</label>
-    <select class="border rounded px-3 py-2" formControlName="status">
-      <option [value]="TaskStatus.Todo">To-do</option>
-      <option [value]="TaskStatus.InProgress">In progress</option>
-      <option [value]="TaskStatus.Completed">Completed</option>
-    </select>
-  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div class="flex flex-col gap-1">
+      <label class="text-sm">Status</label>
+      <select class="border rounded px-3 py-2" formControlName="status">
+        <option [value]="TaskStatus.Todo">To-do</option>
+        <option [value]="TaskStatus.InProgress">In progress</option>
+        <option [value]="TaskStatus.Completed">Completed</option>
+      </select>
+    </div>
 
-  <div class="flex flex-col gap-1">
-    <label class="text-sm">Due date</label>
-    <input class="border rounded px-3 py-2" type="date" formControlName="dueDate" />
+    <div class="flex flex-col gap-1">
+      <label class="text-sm">Due date</label>
+      <input class="border rounded px-3 py-2" type="date" formControlName="dueDate" />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="text-sm">Project ID</label>
+      <input
+        class="border rounded px-3 py-2"
+        type="number"
+        min="0"
+        step="1"
+        formControlName="projectId"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="text-sm">Assignee</label>
+      <input class="border rounded px-3 py-2" formControlName="assignee" />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="text-sm">Priority</label>
+      <select class="border rounded px-3 py-2" formControlName="priority">
+        <option [ngValue]="null">—</option>
+        <option [value]="'low'">Low</option>
+        <option [value]="'medium'">Medium</option>
+        <option [value]="'high'">High</option>
+      </select>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="text-sm">Category</label>
+      <select class="border rounded px-3 py-2" formControlName="category">
+        <option [ngValue]="null">—</option>
+        <option [value]="'earthworks'">Earthworks</option>
+        <option [value]="'paving'">Paving</option>
+        <option [value]="'structures'">Structures</option>
+        <option [value]="'drainage'">Drainage</option>
+        <option [value]="'traffic-management'">Traffic management</option>
+        <option [value]="'safety'">Safety</option>
+        <option [value]="'inspection'">Inspection</option>
+        <option [value]="'utilities'">Utilities</option>
+      </select>
+    </div>
   </div>
 
   <div class="flex items-center gap-2 pt-2">

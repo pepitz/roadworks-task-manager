@@ -1,14 +1,20 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AppHeaderComponent } from "./header/header";
+import { AppHeaderComponent } from './header/header';
+import { AppSidebarComponent, NavItem } from './sidebar/sidebar';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, AppHeaderComponent],
+  imports: [CommonModule, RouterOutlet, AppHeaderComponent, AppSidebarComponent],
   templateUrl: './layout.html',
   styleUrls: ['./layout.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LayoutComponent {}
+export class LayoutComponent {
+  readonly navItems: NavItem[] = [
+    { label: 'Dashboard', link: '/dashboard' },
+    { label: 'Tasks', link: '/tasks' },
+  ];
+}

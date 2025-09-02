@@ -1,0 +1,14 @@
+<div>
+  <div class="text-xs uppercase tracking-wide text-neutral-500 mb-2">Navigation</div>
+  <nav class="flex flex-col gap-2">
+    @for (i of items(); track i.link) {
+    <a
+      [routerLink]="i.link"
+      routerLinkActive="bg-neutral-200"
+      class="block px-3 py-2 rounded border text-left hover:bg-neutral-100"
+    >
+      {{ i.label }}
+    </a>
+    }
+  </nav>
+</div>

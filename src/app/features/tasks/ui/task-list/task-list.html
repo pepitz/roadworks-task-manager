@@ -12,12 +12,59 @@
       [value]="statusFilter()"
       (change)="setStatusFilter($any($event.target).value)"
     >
-      <option value="all">All</option>
-      <option [value]="TaskStatus.Todo">To-do</option>
-      <option [value]="TaskStatus.InProgress">In progress</option>
-      <option [value]="TaskStatus.Completed">Completed</option>
+      <option value="all">All status</option>
+      <option [value]="'todo'">To-do</option>
+      <option [value]="'in-progress'">In progress</option>
+      <option [value]="'completed'">Completed</option>
     </select>
 
+    <select
+      class="border rounded px-3 py-2"
+      [value]="priorityFilter()"
+      (change)="setPriorityFilter($any($event.target).value)"
+    >
+      <option value="all">All priorities</option>
+      <option [value]="'low'">Low</option>
+      <option [value]="'medium'">Medium</option>
+      <option [value]="'high'">High</option>
+    </select>
+
+    <select
+      class="border rounded px-3 py-2"
+      [value]="categoryFilter()"
+      (change)="setCategoryFilter($any($event.target).value)"
+    >
+      <option value="all">All categories</option>
+      <option [value]="'earthworks'">Earthworks</option>
+      <option [value]="'paving'">Paving</option>
+      <option [value]="'structures'">Structures</option>
+      <option [value]="'drainage'">Drainage</option>
+      <option [value]="'traffic-management'">Traffic management</option>
+      <option [value]="'safety'">Safety</option>
+      <option [value]="'inspection'">Inspection</option>
+      <option [value]="'utilities'">Utilities</option>
+    </select>
+
+    <input
+      class="border rounded px-3 py-2"
+      type="date"
+      [value]="fromDateFilter()"
+      (input)="setFromDate($any($event.target).value)"
+    />
+    <input
+      class="border rounded px-3 py-2"
+      type="date"
+      [value]="toDateFilter()"
+      (input)="setToDate($any($event.target).value)"
+    />
+
+    <button
+      class="px-3 py-2 rounded border hover:bg-neutral-100"
+      type="button"
+      (click)="resetFilters()"
+    >
+      Reset
+    </button>
     <button
       class="ml-auto px-4 py-2 rounded bg-green-600 text-white hover:bg-green-700"
       (click)="openCreate()"
@@ -26,40 +73,21 @@
     </button>
   </div>
 
-  @if (showInitialLoading()) {
+  @if (invalidDateRange()) {
+  <div class="text-xs text-red-600">Invalid range: “From” cannot be after “To”.</div>
+  } @if (showInitialLoading()) {
   <div class="text-sm">Loading…</div>
   } @if (error()) {
   <div class="text-sm text-red-600">{{ error() }}</div>
-  }
-
-  <div class="border rounded divide-y">
-    @if (filteredTasks().length === 0 && !showInitialLoading()) {
-    <div class="p-3 text-sm text-neutral-500">No tasks found</div>
-    }
-
-    <div class="p-3 flex items-start gap-3" *ngFor="let t of filteredTasks()">
-      <div class="flex-1">
-        <div class="font-medium">{{ t.title }}</div>
-        <div class="text-sm text-neutral-600">{{ t.description }}</div>
-        <div class="text-xs mt-1">
-          Status: {{ t.status }} • Due: {{ t.dueDate | date : 'yyyy-MM-dd' }}
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button class="px-3 py-1 rounded border hover:bg-neutral-100" (click)="openEdit(t)">
-          Edit
-        </button>
-        <button
-          class="px-3 py-1 rounded border border-red-600 text-red-600 hover:bg-red-50"
-          (click)="onDelete(t.id)"
-        >
-          Delete
-        </button>
-      </div>
-    </div>
-  </div>
-
-  @if (formOpen()) {
+  } @if (filteredTasks().length === 0 && !showInitialLoading()) {
+  <div class="p-3 text-sm text-neutral-500 border rounded">No tasks found</div>
+  } @else {
+  <app-tasks-container
+    [tasks]="filteredTasks()"
+    (edit)="openEdit($event)"
+    (deleted)="onDelete($event)"
+  />
+  } @if (formOpen()) {
   <div class="border rounded">
     <app-task-form
       [mode]="formMode()"

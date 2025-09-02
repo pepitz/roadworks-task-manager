@@ -29,36 +29,37 @@
   "tasks": [
     {
       "id": 1001,
+      "projectId": 101,
       "title": "Cold milling km 14–17",
-      "description": "",
-      "status": "todo",
+      "description": "Mill existing asphalt to specified depth prior to binder course.",
+      "status": "in-progress",
+      "assignee": "Crew A",
+      "priority": "high",
+      "category": "paving",
       "dueDate": "2025-09-05"
     },
     {
       "id": 1002,
+      "projectId": 101,
       "title": "Binder course laying",
-      "description": "",
-      "status": "completed",
-      "dueDate": "2025-09-08"
+      "description": "Place AC16 binder course, compact to target density, check joints.",
+      "status": "todo",
+      "assignee": "Crew B",
+      "priority": "medium",
+      "category": "paving",
+      "dueDate": "2025-09-01"
     },
     {
       "id": 1003,
       "projectId": 102,
       "title": "Scaffolding inspection",
+      "description": "Weekly inspection of scaffolding at bridge abutment prior to works.",
       "status": "todo",
       "assignee": "QA",
       "priority": "low",
-      "dueDate": "2025-09-12",
-      "updatedAt": "2025-09-01T16:25:00Z"
+      "category": "inspection",
+      "dueDate": "2025-09-12"
     }
   ],
-  "comments": [
-    {
-      "id": 1,
-      "taskId": 1001,
-      "author": "Site Manager",
-      "body": "Watch night temps for curing.",
-      "createdAt": "2025-09-01T12:00:00Z"
-    }
-  ]
+  "comments": []
 }

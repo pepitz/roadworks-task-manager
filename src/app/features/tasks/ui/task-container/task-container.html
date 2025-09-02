@@ -1,0 +1,9 @@
+<div class="flex flex-col gap-3">
+  @for (t of tasks(); track t.id) {
+  <app-task-card
+    [task]="t"
+    (edit)="edit.emit($event)"
+    (deleted)="deleted.emit($event)"
+  ></app-task-card>
+  }
+</div>

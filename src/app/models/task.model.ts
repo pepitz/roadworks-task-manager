@@ -1,4 +1,6 @@
 import { TaskStatus } from './task-status.enum';
+import { TaskCategory } from './task-category.enum';
+import { TaskPriority } from './task-priority.enum';
 
 export interface Task {
   id: number;
@@ -7,7 +9,7 @@ export interface Task {
   description?: string;
   status: TaskStatus;
   assignee?: string;
-  priority?: 'low' | 'medium' | 'high';
+  priority?: TaskPriority;
+  category?: TaskCategory;
   dueDate: string;
-  updatedAt?: string;
 }

@@ -1,28 +1,10 @@
 <div class="min-h-screen flex flex-col">
   <app-header [appName]="'RoadWorks Task Manager'"></app-header>
 
-  <div class="flex flex-1">
-    <aside class="w-[240px] border-r p-4">
-      <div class="text-xs uppercase tracking-wide text-neutral-500 mb-2">Navigation</div>
-      <nav class="flex flex-col gap-2">
-        <a
-          routerLink="/dashboard"
-          routerLinkActive="bg-neutral-200"
-          class="block px-3 py-2 rounded border text-left"
-        >
-          Dashboard
-        </a>
-        <a
-          routerLink="/tasks"
-          routerLinkActive="bg-neutral-200"
-          class="block px-3 py-2 rounded border text-left"
-        >
-          Tasks
-        </a>
-      </nav>
-    </aside>
+  <div class="flex flex-1 min-h-0 items-stretch divide-x divide-neutral-300">
+    <app-sidebar [items]="navItems"></app-sidebar>
 
-    <main class="flex-1 p-6">
+    <main class="flex-1 p-6 overflow-auto">
       <router-outlet></router-outlet>
     </main>
   </div>
