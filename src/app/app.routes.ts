@@ -1,18 +1,22 @@
 import { Routes } from '@angular/router';
-import { LayoutComponent } from './layout/layout.component';
+import { LayoutComponent } from './layout/layout';
+import { DashboardComponent } from './features/dashboard/dashboard';
 
-export const routes: Routes = [
+export const appRoutes: Routes = [
   {
     path: '',
     component: LayoutComponent,
     children: [
       {
-        path: 'dashboard',
-        loadComponent: () =>
-          import('./features/dashboard/dashboard').then((m) => m.DashboardComponent),
+        path: 'tasks',
+        loadChildren: () => import('./features/tasks/tasks.routes').then((m) => m.default),
       },
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {
+        path: 'dashboard',
+        component: DashboardComponent,
+      },
+      { path: '', pathMatch: 'full', redirectTo: 'tasks' },
+      { path: '**', redirectTo: 'tasks' },
     ],
   },
-  { path: '**', redirectTo: '' },
 ];
