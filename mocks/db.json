@@ -1,5 +1,11 @@
 {
-  "users": [{ "id": 1, "name": "Site Manager", "email": "manager@roadworks.app" }],
+  "users": [
+    {
+      "id": 1,
+      "name": "Site Manager",
+      "email": "manager@roadworks.app"
+    }
+  ],
   "projects": [
     {
       "id": 101,
@@ -23,23 +29,17 @@
   "tasks": [
     {
       "id": 1001,
-      "projectId": 101,
       "title": "Cold milling km 14–17",
-      "status": "in-progress",
-      "assignee": "Crew A",
-      "priority": "high",
-      "dueDate": "2025-09-05",
-      "updatedAt": "2025-09-02T07:40:00Z"
+      "description": "",
+      "status": "todo",
+      "dueDate": "2025-09-05"
     },
     {
       "id": 1002,
-      "projectId": 101,
       "title": "Binder course laying",
-      "status": "todo",
-      "assignee": "Crew B",
-      "priority": "medium",
-      "dueDate": "2025-09-08",
-      "updatedAt": "2025-09-01T18:10:00Z"
+      "description": "",
+      "status": "completed",
+      "dueDate": "2025-09-08"
     },
     {
       "id": 1003,

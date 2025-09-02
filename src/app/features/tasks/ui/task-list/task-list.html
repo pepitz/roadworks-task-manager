@@ -1,0 +1,72 @@
+<div class="p-4 flex flex-col gap-4">
+  <div class="flex items-center gap-2 flex-wrap">
+    <input
+      class="border rounded px-3 py-2 min-w-[220px]"
+      placeholder="Search..."
+      [value]="search()"
+      (input)="setSearch($any($event.target).value)"
+    />
+
+    <select
+      class="border rounded px-3 py-2"
+      [value]="statusFilter()"
+      (change)="setStatusFilter($any($event.target).value)"
+    >
+      <option value="all">All</option>
+      <option [value]="TaskStatus.Todo">To-do</option>
+      <option [value]="TaskStatus.InProgress">In progress</option>
+      <option [value]="TaskStatus.Completed">Completed</option>
+    </select>
+
+    <button
+      class="ml-auto px-4 py-2 rounded bg-green-600 text-white hover:bg-green-700"
+      (click)="openCreate()"
+    >
+      New task
+    </button>
+  </div>
+
+  @if (showInitialLoading()) {
+  <div class="text-sm">Loading…</div>
+  } @if (error()) {
+  <div class="text-sm text-red-600">{{ error() }}</div>
+  }
+
+  <div class="border rounded divide-y">
+    @if (filteredTasks().length === 0 && !showInitialLoading()) {
+    <div class="p-3 text-sm text-neutral-500">No tasks found</div>
+    }
+
+    <div class="p-3 flex items-start gap-3" *ngFor="let t of filteredTasks()">
+      <div class="flex-1">
+        <div class="font-medium">{{ t.title }}</div>
+        <div class="text-sm text-neutral-600">{{ t.description }}</div>
+        <div class="text-xs mt-1">
+          Status: {{ t.status }} • Due: {{ t.dueDate | date : 'yyyy-MM-dd' }}
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="px-3 py-1 rounded border hover:bg-neutral-100" (click)="openEdit(t)">
+          Edit
+        </button>
+        <button
+          class="px-3 py-1 rounded border border-red-600 text-red-600 hover:bg-red-50"
+          (click)="onDelete(t.id)"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (formOpen()) {
+  <div class="border rounded">
+    <app-task-form
+      [mode]="formMode()"
+      [task]="selectedTask()"
+      (saved)="onSave($event)"
+      (cancelled)="closeForm()"
+    />
+  </div>
+  }
+</div>
