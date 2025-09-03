@@ -1,4 +1,6 @@
+<!-- src/app/features/tasks/pages/task-list/task-list.html -->
 <div class="p-4 flex flex-col gap-4">
+  <!-- Filters / actions row stays as-is -->
   <div class="flex items-center gap-2 flex-wrap">
     <input
       class="border rounded px-3 py-2 min-w-[220px]"
@@ -73,21 +75,8 @@
     </button>
   </div>
 
-  @if (invalidDateRange()) {
-  <div class="text-xs text-red-600">Invalid range: “From” cannot be after “To”.</div>
-  } @if (showInitialLoading()) {
-  <div class="text-sm">Loading…</div>
-  } @if (error()) {
-  <div class="text-sm text-red-600">{{ error() }}</div>
-  } @if (filteredTasks().length === 0 && !showInitialLoading()) {
-  <div class="p-3 text-sm text-neutral-500 border rounded">No tasks found</div>
-  } @else {
-  <app-tasks-container
-    [tasks]="filteredTasks()"
-    (edit)="openEdit($event)"
-    (deleted)="onDelete($event)"
-  />
-  } @if (formOpen()) {
+  <!-- 🔁 Swap list for form -->
+  @if (formOpen()) {
   <div class="border rounded">
     <app-task-form
       [mode]="formMode()"
@@ -96,5 +85,19 @@
       (cancelled)="closeForm()"
     />
   </div>
-  }
+  } @else { @if (invalidDateRange()) {
+  <div class="text-xs text-red-600">Invalid range: “From” cannot be after “To”.</div>
+  } @if (showInitialLoading()) {
+  <div class="text-sm">Loading…</div>
+  } @else if (error()) {
+  <div class="text-sm text-red-600">{{ error() }}</div>
+  } @else if (filteredTasks().length === 0) {
+  <div class="p-3 text-sm text-neutral-500 border rounded">No tasks found</div>
+  } @else {
+  <app-tasks-container
+    [tasks]="filteredTasks()"
+    (edit)="openEdit($event)"
+    (deleted)="onDelete($event)"
+  />
+  } }
 </div>
