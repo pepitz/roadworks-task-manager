@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Store } from '@ngrx/store';
-import { TaskFormComponent } from '../task-form/task-form';
-import { TasksContainerComponent } from '../task-container/task-container';
+import { TasksContainerComponent } from '../../ui/task-container/task-container';
+import { TasksFilters } from '../../ui/tasks-filters/tasks-filters';
 
 import { Task } from '../../../../models/task.model';
 import { TaskStatus } from '../../../../models/task-status.enum';
@@ -24,7 +25,7 @@ function todayStr(): string {
 @Component({
   selector: 'app-task-list',
   standalone: true,
-  imports: [CommonModule, TaskFormComponent, TasksContainerComponent],
+  imports: [CommonModule, TasksContainerComponent, TasksFilters],
   templateUrl: './task-list.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,6 +35,7 @@ export class TaskListComponent {
   readonly TaskPriority = TaskPriority;
 
   private readonly store = inject(Store);
+  private readonly router = inject(Router);
 
   readonly loading = this.store.selectSignal(selectTasksLoading);
   readonly loaded = this.store.selectSignal(selectTasksLoaded);
@@ -82,10 +84,6 @@ export class TaskListComponent {
     () => this.loading() && !this.loaded() && this.filteredTasks().length === 0
   );
 
-  readonly formOpen = signal(false);
-  readonly formMode = signal<'create' | 'edit'>('create');
-  readonly selectedTask = signal<Task | null>(null);
-
   constructor() {
     if (!this.loaded() && this.allTasks().length === 0) {
       this.store.dispatch(TasksActions.load());
@@ -133,29 +131,11 @@ export class TaskListComponent {
   }
 
   openCreate(): void {
-    this.formMode.set('create');
-    this.selectedTask.set(null);
-    this.formOpen.set(true);
-  }
-  openEdit(t: Task): void {
-    this.formMode.set('edit');
-    this.selectedTask.set(t);
-    this.formOpen.set(true);
-  }
-  closeForm(): void {
-    this.formOpen.set(false);
+    this.router.navigate(['/tasks/new']);
   }
 
-  onSave(value: Omit<Task, 'id'> | Task): void {
-    if ('id' in value) {
-      const original = this.selectedTask();
-      const merged: Task = { ...(original as Task), ...value };
-      this.store.dispatch(TasksActions.update({ task: merged }));
-    } else {
-      this.store.dispatch(TasksActions.add({ task: value }));
-    }
-    this.selectedTask.set(null);
-    this.closeForm();
+  openEdit(t: Task): void {
+    this.router.navigate(['/tasks', t.id, 'edit']);
   }
 
   onDelete(id: number): void {

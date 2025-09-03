@@ -8,9 +8,9 @@ import { appRoutes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
-    provideRouter(appRoutes),
-    provideHttpClient(withFetch()),
     provideStore(),
     provideEffects(),
+    provideRouter(appRoutes),
+    provideHttpClient(withFetch()),
   ],
 };

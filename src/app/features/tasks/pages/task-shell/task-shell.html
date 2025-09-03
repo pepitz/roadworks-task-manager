@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-3 p-4">
+  <div class="flex items-center justify-between">
+    <a class="rounded bg-green-600 px-4 py-2 text-white hover:bg-green-700" routerLink="/tasks/new"
+      >New task</a
+    >
+
+    @if (isEditing()) {
+    <a class="rounded border px-4 py-2 hover:bg-neutral-100" routerLink="/tasks">Back to list</a>
+    }
+  </div>
+
+  <router-outlet></router-outlet>
+</div>

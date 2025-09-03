@@ -9,8 +9,9 @@ export const appRoutes: Routes = [
     children: [
       {
         path: 'tasks',
-        loadChildren: () => import('./features/tasks/tasks.routes').then((m) => m.default),
+        loadChildren: () => import('./features/tasks/tasks.routes').then((m) => m.TASKS_ROUTES),
       },
+
       {
         path: 'dashboard',
         component: DashboardComponent,

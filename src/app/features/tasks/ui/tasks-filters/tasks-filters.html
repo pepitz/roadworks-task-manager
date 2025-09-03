@@ -1,0 +1,69 @@
+<div class="flex flex-col gap-3">
+  <div class="flex items-center gap-2 flex-wrap">
+    <input
+      class="border rounded px-3 py-2 min-w-[220px]"
+      placeholder="Search..."
+      [value]="search()"
+      (input)="searchChange.emit($any($event.target).value)"
+    />
+
+    <select
+      class="border rounded px-3 py-2"
+      [value]="status()"
+      (change)="statusChange.emit($any($event.target).value)"
+    >
+      <option value="all">All status</option>
+      <option value="todo">To-do</option>
+      <option value="in-progress">In progress</option>
+      <option value="completed">Completed</option>
+    </select>
+
+    <select
+      class="border rounded px-3 py-2"
+      [value]="priority()"
+      (change)="priorityChange.emit($any($event.target).value)"
+    >
+      <option value="all">All priorities</option>
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <select
+      class="border rounded px-3 py-2"
+      [value]="category()"
+      (change)="categoryChange.emit($any($event.target).value)"
+    >
+      <option value="all">All categories</option>
+      <option value="earthworks">Earthworks</option>
+      <option value="paving">Paving</option>
+      <option value="structures">Structures</option>
+      <option value="drainage">Drainage</option>
+      <option value="traffic-management">Traffic management</option>
+      <option value="safety">Safety</option>
+      <option value="inspection">Inspection</option>
+      <option value="utilities">Utilities</option>
+    </select>
+
+    <input
+      class="border rounded px-3 py-2"
+      type="date"
+      [value]="fromDate()"
+      (input)="fromDateChange.emit($any($event.target).value)"
+    />
+    <input
+      class="border rounded px-3 py-2"
+      type="date"
+      [value]="toDate()"
+      (input)="toDateChange.emit($any($event.target).value)"
+    />
+
+    <button
+      class="px-3 py-2 rounded border hover:bg-neutral-100"
+      type="button"
+      (click)="resetClicked.emit()"
+    >
+      Reset
+    </button>
+  </div>
+</div>
