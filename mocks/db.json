@@ -1,10 +1,6 @@
 {
   "users": [
-    {
-      "id": 1,
-      "name": "Site Manager",
-      "email": "manager@roadworks.app"
-    }
+    { "email": "demo@roadworks.local", "password": "demo123", "name": "Demo User", "id": 1 }
   ],
   "projects": [
     {
