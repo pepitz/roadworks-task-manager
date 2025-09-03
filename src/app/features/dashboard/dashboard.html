@@ -1,4 +1,14 @@
-<section class="space-y-4">
-  <h1 class="text-xl font-semibold">Dashboard</h1>
-  <p class="text-sm text-neutral-600">Minimal placeholder view.</p>
-</section>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div class="border rounded-xl p-4">
+    <div class="text-sm text-neutral-500">Total tasks</div>
+    <div class="text-3xl font-semibold mt-1">{{ total() }}</div>
+  </div>
+  <div class="border rounded-xl p-4">
+    <div class="text-sm text-neutral-500">Overdue</div>
+    <div class="text-3xl font-semibold mt-1">{{ overdue() }}</div>
+  </div>
+  <div class="border rounded-xl p-4">
+    <div class="text-sm text-neutral-500">Due today</div>
+    <div class="text-3xl font-semibold mt-1">{{ dueToday() }}</div>
+  </div>
+</div>

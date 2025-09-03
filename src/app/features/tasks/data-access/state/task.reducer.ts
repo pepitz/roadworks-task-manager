@@ -1,4 +1,4 @@
-import { createFeature, createReducer, on } from '@ngrx/store';
+import { createFeature, createReducer, on, createSelector } from '@ngrx/store';
 import { createEntityAdapter, EntityState } from '@ngrx/entity';
 import { Task } from '../../../../models/task.model';
 import { TasksActions } from './task.actions';
@@ -70,3 +70,30 @@ export const {
   selectIds: selectTaskIds,
   selectTotal: selectTasksTotal,
 } = baseSelectors;
+
+function startOfDay(d: Date) {
+  const x = new Date(d);
+  x.setHours(0, 0, 0, 0);
+  return x;
+}
+
+export const selectTotalTasks = createSelector(selectAllTasks, (tasks) => tasks.length);
+
+export const selectOverdueCount = createSelector(selectAllTasks, (tasks) => {
+  const todayMs = startOfDay(new Date()).getTime();
+  return tasks.filter((t) => {
+    const dueMs = t?.dueDate ? new Date(t.dueDate).getTime() : NaN;
+    const isDone = typeof t?.status === 'string' && /(done|completed)/i.test(t.status);
+    return Number.isFinite(dueMs) && dueMs < todayMs && !isDone;
+  }).length;
+});
+
+export const selectDueTodayCount = createSelector(selectAllTasks, (tasks) => {
+  const start = startOfDay(new Date()).getTime();
+  const end = start + 24 * 60 * 60 * 1000;
+  return tasks.filter((t) => {
+    const dueMs = t?.dueDate ? new Date(t.dueDate).getTime() : NaN;
+    const isDone = typeof t?.status === 'string' && /(done|completed)/i.test(t.status);
+    return Number.isFinite(dueMs) && dueMs >= start && dueMs < end && !isDone;
+  }).length;
+});
