@@ -1,6 +1,17 @@
 {
   "users": [
-    { "email": "demo@roadworks.local", "password": "demo123", "name": "Demo User", "id": 1 }
+    {
+      "email": "demo@roadworks.local",
+      "password": "demo123",
+      "name": "Demo User",
+      "id": 1
+    },
+    {
+      "email": "milko@road.com",
+      "password": "$2a$10$0rODzXo5lBMevzHVJHTp4OHVZWNg1GdM4MWnJ36YtwKRZIjLSsW9a",
+      "name": "Багериста",
+      "id": 2
+    }
   ],
   "projects": [
     {

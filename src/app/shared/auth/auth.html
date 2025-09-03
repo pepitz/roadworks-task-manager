@@ -1,0 +1,93 @@
+<div class="mx-auto max-w-sm p-6">
+  <h1 class="text-2xl font-semibold mb-4">@if (isSignUp()) { Create account } @else { Sign in }</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (isSignUp()) {
+    <label class="block text-sm mb-1" for="name">Name</label>
+    <input
+      id="name"
+      class="w-full border rounded px-3 h-10 mb-1 outline-none focus:ring-2 focus:ring-blue-600"
+      [class.border-red-500]="form.get('name')?.dirty && form.get('name')?.invalid"
+      formControlName="name"
+      type="text"
+      [attr.aria-describedby]="
+        form.get('name')?.invalid && form.get('name')?.dirty ? 'name-errors' : null
+      "
+      [attr.aria-invalid]="form.get('name')?.invalid && form.get('name')?.dirty ? 'true' : null"
+    />
+
+    @if (form.get('name')?.dirty && form.get('name')?.hasError('required')) {
+    <p id="name-errors" class="text-xs text-red-600 mb-2">Name is required.</p>
+    } @else if (form.get('name')?.dirty && form.get('name')?.hasError('minlength')) {
+    <p id="name-errors" class="text-xs text-red-600 mb-2">Name must be at least 2 characters.</p>
+    } }
+
+    <label class="block text-sm mb-1" for="email">Email</label>
+    <input
+      id="email"
+      class="w-full border rounded px-3 h-10 mb-1 outline-none focus:ring-2 focus:ring-blue-600"
+      [class.border-red-500]="form.get('email')?.dirty && form.get('email')?.invalid"
+      formControlName="email"
+      type="email"
+      autocomplete="username"
+      [attr.aria-describedby]="
+        form.get('email')?.invalid && form.get('email')?.dirty ? 'email-errors' : null
+      "
+      [attr.aria-invalid]="form.get('email')?.invalid && form.get('email')?.dirty ? 'true' : null"
+    />
+    @if (form.get('email')?.dirty && form.get('email')?.hasError('required')) {
+    <p id="email-errors" class="text-xs text-red-600 mb-2">Email is required.</p>
+    } @else if (form.get('email')?.dirty && form.get('email')?.hasError('email')) {
+    <p id="email-errors" class="text-xs text-red-600 mb-2">Enter a valid email address.</p>
+    }
+
+    <label class="block text-sm mb-1" for="password">Password</label>
+    <input
+      id="password"
+      class="w-full border rounded px-3 h-10 mb-1 outline-none focus:ring-2 focus:ring-blue-600"
+      [class.border-red-500]="form.get('password')?.dirty && form.get('password')?.invalid"
+      formControlName="password"
+      type="password"
+      autocomplete="current-password"
+      [attr.minlength]="6"
+      [attr.aria-describedby]="
+        form.get('password')?.invalid && form.get('password')?.dirty ? 'password-errors' : null
+      "
+      [attr.aria-invalid]="
+        form.get('password')?.invalid && form.get('password')?.dirty ? 'true' : null
+      "
+    />
+    @if (form.get('password')?.dirty && form.get('password')?.hasError('required')) {
+    <p id="password-errors" class="text-xs text-red-600 mb-2">Password is required.</p>
+    } @else if (form.get('password')?.dirty && form.get('password')?.hasError('minlength')) {
+    <p id="password-errors" class="text-xs text-red-600 mb-2">
+      Password must be at least 6 characters.
+    </p>
+    }
+
+    <button
+      class="w-full h-10 rounded bg-blue-600 text-white mt-2 disabled:opacity-60"
+      [disabled]="form.invalid || pending()"
+      type="submit"
+    >
+      @if (pending()) { Processing... } @else { @if (isSignUp()) { Create account } @else { Sign in
+      } }
+    </button>
+
+    @if (error()) {
+    <p class="text-sm text-red-600 mt-3">{{ error() }}</p>
+    }
+
+    <div class="text-sm mt-3 text-center">
+      @if (isSignUp()) {
+      <button type="button" class="underline" (click)="toggleMode()">
+        Already have an account? Sign in
+      </button>
+      } @else {
+      <button type="button" class="underline" (click)="toggleMode()">
+        New here? Create an account
+      </button>
+      }
+    </div>
+  </form>
+</div>

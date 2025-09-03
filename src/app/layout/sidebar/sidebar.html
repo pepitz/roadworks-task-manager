@@ -5,7 +5,13 @@
     <a
       [routerLink]="i.link"
       routerLinkActive="bg-neutral-200"
-      class="block px-3 py-2 rounded border text-left hover:bg-neutral-100"
+      class="block px-3 py-2 rounded border text-left hover:bg-neutral-100 transition"
+      [class.text-neutral-400]="!isAuthenticated()"
+      [class.pointer-events-none]="!isAuthenticated()"
+      [class.cursor-not-allowed]="!isAuthenticated()"
+      [attr.aria-disabled]="!isAuthenticated() ? 'true' : null"
+      [attr.title]="!isAuthenticated() ? 'Log in to access' : null"
+      [attr.tabindex]="!isAuthenticated() ? -1 : 0"
     >
       {{ i.label }}
     </a>
