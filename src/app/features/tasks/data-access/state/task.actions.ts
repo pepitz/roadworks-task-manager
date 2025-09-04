@@ -19,5 +19,7 @@ export const TasksActions = createActionGroup({
     Delete: props<{ id: number }>(),
     'Delete Success': props<{ id: number }>(),
     'Delete Failure': props<{ error: string }>(),
+
+    ResetAll: emptyProps(),
   },
 });

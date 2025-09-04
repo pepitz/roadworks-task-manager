@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../shared/auth/auth.service';
+import { Store } from '@ngrx/store';
+import { authFeature } from '../../shared/auth/state/auth.reducer';
 
 export interface NavItem {
   label: string;
@@ -24,6 +26,6 @@ export class AppSidebarComponent {
     { label: 'Tasks', link: '/tasks' },
   ]);
 
-  private auth = inject(AuthService);
-  isAuthenticated = this.auth.isAuthenticated;
+  private store = inject(Store);
+  isAuthenticated = this.store.selectSignal(authFeature.selectIsAuthenticated);
 }

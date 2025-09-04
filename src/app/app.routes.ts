@@ -1,27 +1,25 @@
 import { Routes } from '@angular/router';
+import AuthComponent from './shared/auth/auth';
+
+import { authCanMatch } from './shared/auth/auth.guard';
 import { LayoutComponent } from './layout/layout';
-import { DashboardComponent } from './features/dashboard/dashboard';
-import { authGuard } from './shared/auth/auth.guard';
 
 export const appRoutes: Routes = [
   {
     path: '',
     component: LayoutComponent,
     children: [
-      {
-        path: 'login',
-        loadComponent: () => import('./shared/auth/auth').then((m) => m.default),
-      },
+      { path: 'login', component: AuthComponent },
       {
         path: 'tasks',
-        canActivate: [authGuard],
+        canMatch: [authCanMatch],
         loadChildren: () => import('./features/tasks/tasks.routes').then((m) => m.TASKS_ROUTES),
       },
-
       {
         path: 'dashboard',
-        canActivate: [authGuard],
-        component: DashboardComponent,
+        canMatch: [authCanMatch],
+        loadComponent: () =>
+          import('./features/dashboard/dashboard').then((m) => m.DashboardComponent),
       },
       { path: '', pathMatch: 'full', redirectTo: 'tasks' },
       { path: '**', redirectTo: 'tasks' },

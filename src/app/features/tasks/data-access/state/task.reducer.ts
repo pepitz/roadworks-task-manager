@@ -47,7 +47,8 @@ const reducer = createReducer(
   on(TasksActions.deleteSuccess, (state, { id }) =>
     adapter.removeOne(id, { ...state, loading: false, loaded: true })
   ),
-  on(TasksActions.deleteFailure, (state, { error }) => ({ ...state, loading: false, error }))
+  on(TasksActions.deleteFailure, (state, { error }) => ({ ...state, loading: false, error })),
+  on(TasksActions.resetAll, () => initialState)
 );
 
 export const tasksFeature = createFeature({

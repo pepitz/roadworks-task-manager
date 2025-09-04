@@ -11,6 +11,12 @@
       "password": "$2a$10$0rODzXo5lBMevzHVJHTp4OHVZWNg1GdM4MWnJ36YtwKRZIjLSsW9a",
       "name": "Багериста",
       "id": 2
+    },
+    {
+      "email": "ivan@road.com",
+      "password": "$2a$10$YUPStV6FooDFTgwKtupiHuD8wIzel1ESeFQivPQR96F2/c38W93Gu",
+      "name": "Иван Краниста",
+      "id": 3
     }
   ],
   "projects": [
@@ -66,13 +72,22 @@
       "dueDate": "2025-09-12"
     },
     {
+      "id": 1004,
       "title": "Paveta",
       "description": "Яко блъскане",
-      "status": "in-progress",
+      "status": "completed",
       "priority": "medium",
       "category": "paving",
-      "dueDate": "2025-09-10T00:00:00.000Z",
-      "id": 1004
+      "dueDate": "2025-09-10T00:00:00.000Z"
+    },
+    {
+      "title": "Павета по Графа",
+      "description": "З-ти опит за редене на павета",
+      "status": "in-progress",
+      "priority": "high",
+      "category": "earthworks",
+      "dueDate": "2025-09-26T00:00:00.000Z",
+      "id": 1005
     }
   ],
   "comments": []

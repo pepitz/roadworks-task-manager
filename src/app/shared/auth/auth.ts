@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@ang
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from './auth.service';
-import { finalize } from 'rxjs/operators';
+import { Store } from '@ngrx/store';
+import { authFeature } from './state/auth.reducer';
+import { AuthActions } from './state/auth.actions';
 
 @Component({
   selector: 'rw-auth',
@@ -14,12 +15,13 @@ import { finalize } from 'rxjs/operators';
 })
 export default class AuthComponent {
   private fb = inject(FormBuilder);
-  private auth = inject(AuthService);
+  private store = inject(Store);
   private router = inject(Router);
 
   isSignUp = signal(false);
-  pending = signal(false);
-  error = signal<string | null>(null);
+  pending = this.store.selectSignal(authFeature.selectLoading);
+  error = this.store.selectSignal(authFeature.selectError);
+  isAuthed = this.store.selectSignal(authFeature.selectIsAuthenticated);
 
   form = this.fb.group({
     name: [''],
@@ -28,7 +30,12 @@ export default class AuthComponent {
   });
 
   constructor() {
-    if (this.auth.isAuthenticated()) this.router.navigateByUrl('/tasks');
+    effect(() => {
+      if (this.isAuthed()) {
+        this.router.navigateByUrl('/tasks');
+      }
+    });
+
     effect(() => {
       const signup = this.isSignUp();
       const nameCtrl = this.form.get('name');
@@ -43,32 +50,23 @@ export default class AuthComponent {
 
   toggleMode() {
     this.isSignUp.update((v) => !v);
-    this.error.set(null);
+    this.store.dispatch(AuthActions.clearError());
   }
 
   submit() {
     if (this.form.invalid || this.pending()) return;
-    this.pending.set(true);
-    this.error.set(null);
+    this.store.dispatch(AuthActions.clearError());
 
-    const { email, password, name } = this.form.value as {
+    const { email, password, name } = this.form.getRawValue() as {
       email: string;
       password: string;
       name?: string;
     };
 
-    const req$ = this.isSignUp()
-      ? this.auth.register({ email, password, name })
-      : this.auth.login({ email, password });
-
-    req$.pipe(finalize(() => this.pending.set(false))).subscribe({
-      next: (res) => {
-        this.auth.setSession(res.accessToken, res.user);
-        this.router.navigateByUrl('/tasks');
-      },
-      error: () => {
-        this.error.set(this.isSignUp() ? 'Registration failed' : 'Invalid email or password');
-      },
-    });
+    if (this.isSignUp()) {
+      this.store.dispatch(AuthActions.register({ email, password, name }));
+    } else {
+      this.store.dispatch(AuthActions.login({ email, password }));
+    }
   }
 }

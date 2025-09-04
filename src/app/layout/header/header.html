@@ -12,6 +12,7 @@
       >
         Home
       </a>
+
       <a
         routerLink="/tasks"
         routerLinkActive="underline"
@@ -25,7 +26,7 @@
 
     <div class="flex items-center gap-3">
       @if (isAuthenticated()) { @if (displayName()) {
-      <span class="hidden sm:inline text-sm text-neutral-700">Logged as, {{ displayName() }}</span>
+      <span class="hidden sm:inline text-sm text-neutral-500">Logged as, {{ displayName() }}</span>
       }
       <button
         type="button"
@@ -34,15 +35,7 @@
       >
         Logout
       </button>
-      } @else { @if (!onAuthPage()) {
-      <button
-        type="button"
-        (click)="login()"
-        class="px-3 py-1.5 rounded border border-neutral-300 text-sm font-medium hover:bg-neutral-50 transition"
-      >
-        Login
-      </button>
-      } }
+      }
     </div>
   </div>
 </header>
