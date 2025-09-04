@@ -1,19 +1,8 @@
 import { http, HttpResponse } from 'msw';
+import { Task } from '../app/models/task.model';
 import { TaskStatus } from '../app/models/task-status.enum';
 import { TaskPriority } from '../app/models/task-priority.enum';
 import { TaskCategory } from '../app/models/task-category.enum';
-
-type Task = {
-  id: string;
-  title: string;
-  status: TaskStatus;
-  priority: TaskPriority;
-  category: TaskCategory;
-  startDate: string;
-  endDate: string;
-  dueDate: string;
-  description?: string;
-};
 
 type TaskCreate = Omit<Task, 'id'>;
 
@@ -24,7 +13,7 @@ export const handlers = [
     const body = (await request.json()) as { email: string; password: string };
     if (body.email === 'demo@demo.com' && body.password === 'demo') {
       return HttpResponse.json(
-        { accessToken: 'abc.123', user: { id: '1', email: body.email, name: 'Demo' } },
+        { accessToken: 'abc.123', user: { id: 1, email: body.email, name: 'Demo' } },
         { status: 200 }
       );
     }
@@ -34,7 +23,7 @@ export const handlers = [
   http.post(`${baseUrl}register`, async ({ request }) => {
     const body = (await request.json()) as { email: string; password: string; name?: string };
     return HttpResponse.json(
-      { accessToken: 'new.token', user: { id: '2', email: body.email, name: body.name ?? 'User' } },
+      { accessToken: 'new.token', user: { id: 2, email: body.email, name: body.name ?? 'User' } },
       { status: 201 }
     );
   }),
@@ -46,26 +35,22 @@ export const handlers = [
     }
     const tasks: Task[] = [
       {
-        id: 't1',
+        id: 1001,
         title: 'Inspect Bridge A',
+        description: 'Initial inspection and report.',
         status: TaskStatus.Todo,
         priority: TaskPriority.High,
         category: TaskCategory.Inspection,
-        startDate: '2025-09-15',
-        endDate: '2025-12-20',
         dueDate: '2025-09-05',
-        description: 'Initial inspection and report.',
       },
       {
-        id: 't2',
+        id: 1002,
         title: 'Pothole Repair - Zone 4',
+        description: 'Cold patch and compaction.',
         status: TaskStatus.InProgress,
         priority: TaskPriority.Medium,
         category: TaskCategory.Paving,
-        startDate: '2025-09-10',
-        endDate: '2025-10-15',
         dueDate: '2025-09-12',
-        description: 'Cold patch and compaction.',
       },
     ];
     return HttpResponse.json(tasks, { status: 200 });
@@ -85,8 +70,8 @@ export const handlers = [
     const data = payload as TaskCreate;
     const id =
       typeof crypto !== 'undefined' && 'randomUUID' in crypto
-        ? crypto.randomUUID()
-        : `t-${Date.now()}`;
+        ? Number.parseInt(crypto.randomUUID().replace(/\D/g, '').slice(0, 6) || '1', 10)
+        : Date.now();
     const task: Task = { id, ...data };
 
     return HttpResponse.json(task, { status: 201 });
