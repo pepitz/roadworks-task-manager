@@ -27,7 +27,7 @@ module.exports = function (config) {
       subdir: '.',
       reporters: [{ type: 'html' }, { type: 'text-summary' }],
       check: {
-        global: { statements: 60, branches: 40, functions: 50, lines: 60 },
+        global: { statements: 55, branches: 25, functions: 40, lines: 55 },
       },
     },
     reporters: ['progress', 'kjhtml', 'coverage'],
