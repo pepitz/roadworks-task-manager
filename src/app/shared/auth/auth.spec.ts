@@ -6,7 +6,7 @@ import { provideRouter } from '@angular/router';
 import AuthComponent from './auth';
 import { AuthActions } from './state/auth.actions';
 
-fdescribe('AuthComponent (minimum)', () => {
+describe('AuthComponent (minimum)', () => {
   let store: MockStore;
 
   beforeEach(async () => {
