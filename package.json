@@ -9,6 +9,7 @@
     "test": "ng test",
     "test:headless": "ng test --watch=false --browsers=ChromeHeadless",
     "test:watch:headless": "ng test --browsers=ChromeHeadless",
+    "test:cov": "ng test --code-coverage --watch=false --browsers=ChromeHeadless",
     "mock:api": "node mocks/server.js",
     "start:dev": "ng serve --proxy-config proxy.conf.json"
   },
