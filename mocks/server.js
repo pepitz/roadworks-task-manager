@@ -1,6 +1,5 @@
 const jsonServer = require('json-server');
 const auth = require('json-server-auth');
-const fs = require('fs');
 const path = require('path');
 
 const server = jsonServer.create();
@@ -14,11 +13,7 @@ server.use((req, res, next) => {
   setTimeout(next, 400);
 });
 
-const routesPath = path.join(__dirname, 'routes.json');
-if (fs.existsSync(routesPath)) {
-  const rewrites = JSON.parse(fs.readFileSync(routesPath, 'utf8'));
-  server.use(jsonServer.rewriter(rewrites));
-}
+server.use(jsonServer.rewriter({ '/api/*': '/$1' }));
 
 server.db = router.db;
 
