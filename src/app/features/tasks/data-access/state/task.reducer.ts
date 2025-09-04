@@ -13,7 +13,6 @@ export interface TasksState extends EntityState<Task> {
 
 const adapter = createEntityAdapter<Task>({
   selectId: (t) => t.id,
-  sortComparer: (a, b) => a.dueDate.localeCompare(b.dueDate),
 });
 
 const initialState: TasksState = adapter.getInitialState({
