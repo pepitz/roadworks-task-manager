@@ -62,8 +62,6 @@
     "typescript": "~5.9.2"
   },
   "msw": {
-    "workerDirectory": [
-      "src"
-    ]
+    "workerDirectory": "public"
   }
 }
