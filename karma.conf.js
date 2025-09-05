@@ -30,7 +30,7 @@ module.exports = function (config) {
         global: { statements: 55, branches: 25, functions: 40, lines: 55 },
       },
     },
-    reporters: ['progress', 'kjhtml', 'coverage'],
+    reporters: ['progress', 'kjhtml'],
     browsers: ['Chrome'],
     restartOnFileChange: true,
   });
