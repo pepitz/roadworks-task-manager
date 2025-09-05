@@ -20,7 +20,7 @@ import {
 } from '@testing/test-utils';
 import { By } from '@angular/platform-browser';
 
-fdescribe('TaskListComponent (load + filters + DOM)', () => {
+describe('TaskListComponent (load + filters + DOM)', () => {
   let store: MockStore;
   const initTasksState = seedTasksInitialState();
   let sel: ReturnType<typeof overrideTaskSelectors>;

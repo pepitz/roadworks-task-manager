@@ -12,6 +12,9 @@ import {
   selectTasksLoading,
   selectTasksLoaded,
   selectTasksError,
+  selectTotalTasks,
+  selectOverdueCount,
+  selectDueTodayCount,
 } from '../app/features/tasks/data-access/state/task.reducer';
 
 export function taskFactory(overrides: Partial<Task> = {}): Task {
@@ -72,12 +75,18 @@ export function overrideTaskSelectors(store: MockStore) {
   const loading = store.overrideSelector(selectTasksLoading as any, false);
   const loaded = store.overrideSelector(selectTasksLoaded as any, false);
   const error = store.overrideSelector(selectTasksError as any, null);
+  const total = store.overrideSelector(selectTotalTasks as any, 0);
+  const overdue = store.overrideSelector(selectOverdueCount as any, 0);
+  const dueToday = store.overrideSelector(selectDueTodayCount as any, 0);
 
   return {
     all,
     loading,
     loaded,
     error,
+    total,
+    overdue,
+    dueToday,
     setAll(tasks: Task[]) {
       all.setResult(tasks);
     },
@@ -89,6 +98,15 @@ export function overrideTaskSelectors(store: MockStore) {
     },
     setError(v: string | null) {
       error.setResult(v);
+    },
+    setTotal(v: number) {
+      total.setResult(v);
+    },
+    setOverdue(v: number) {
+      overdue.setResult(v);
+    },
+    setDueToday(v: number) {
+      dueToday.setResult(v);
     },
     refresh() {
       store.refreshState();
