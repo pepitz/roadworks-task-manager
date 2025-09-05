@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -15,6 +23,7 @@ import { AuthActions } from '../../shared/auth/state/auth.actions';
 })
 export class AppHeaderComponent {
   appName = input.required<string>();
+  menuToggle = output<void>();
 
   private readonly store = inject(Store);
   private readonly router = inject(Router);
@@ -32,8 +41,6 @@ export class AppHeaderComponent {
       this.onAuthPage.set(this.router.url.startsWith('/login'));
     });
   }
-
-  // No login() button anymore
 
   logout() {
     this.store.dispatch(AuthActions.logout());

@@ -1,4 +1,4 @@
-<div>
+<div class="max-w-[85vw] p-4 md:p-6 md:w-72">
   <div class="text-xs uppercase tracking-wide text-neutral-500 mb-2">Navigation</div>
   <nav class="flex flex-col gap-2">
     @for (i of items(); track i.link) {
@@ -12,6 +12,7 @@
       [attr.aria-disabled]="!isAuthenticated() ? 'true' : null"
       [attr.title]="!isAuthenticated() ? 'Log in to access' : null"
       [attr.tabindex]="!isAuthenticated() ? -1 : 0"
+      (click)="navigate.emit()"
     >
       {{ i.label }}
     </a>
