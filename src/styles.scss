@@ -17,7 +17,8 @@
 }
 
 html,
-body {
+body,
+app-root {
   height: 100%;
 }
 
@@ -27,4 +28,5 @@ body {
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
+  overflow: hidden;
 }
