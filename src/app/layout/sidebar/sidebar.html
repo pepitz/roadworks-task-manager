@@ -4,8 +4,8 @@
     @for (i of items(); track i.link) {
     <a
       [routerLink]="i.link"
-      routerLinkActive="bg-neutral-200"
-      class="block px-3 py-2 rounded border text-left hover:bg-neutral-100 transition"
+      routerLinkActive="bg-pl-pink text-pl-surface-high"
+      class="block px-3 py-2 rounded border text-left transition"
       [class.text-neutral-400]="!isAuthenticated()"
       [class.pointer-events-none]="!isAuthenticated()"
       [class.cursor-not-allowed]="!isAuthenticated()"

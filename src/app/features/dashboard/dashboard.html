@@ -1,14 +1,14 @@
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-8">
   <div class="border rounded-xl p-4">
-    <div class="text-sm text-neutral-500">Total tasks</div>
+    <div class="text-xl font-semibold">Total tasks</div>
     <div data-testid="kpi-total" class="text-3xl font-semibold mt-1">{{ total() }}</div>
   </div>
   <div class="border rounded-xl p-4">
-    <div class="text-sm text-neutral-500">Overdue</div>
+    <div class="text-xl font-semibold">Overdue</div>
     <div data-testid="kpi-overdue" class="text-3xl font-semibold mt-1">{{ overdue() }}</div>
   </div>
   <div class="border rounded-xl p-4">
-    <div class="text-sm text-neutral-500">Due today</div>
+    <div class="text-xl font-semibold">Due today</div>
     <div data-testid="kpi-due-today" class="text-3xl font-semibold mt-1">{{ dueToday() }}</div>
   </div>
 </div>

@@ -16,6 +16,87 @@
   );
 }
 
+:root {
+  /* --- Core surfaces/text --- */
+  --pl-surface-container: #1e0021;
+  --pl-surface: #28002b;
+  --pl-surface-high: #37003c;
+  --pl-on-surface: #ffffff;
+  --pl-on-surface-variant: #af99b1;
+  --pl-outline: #87668a;
+
+  /* --- Primary axis --- */
+  --pl-primary: #ffffff;
+  --pl-on-primary: #37003c;
+  --pl-primary-container: #41054b;
+
+  /* --- Semantic --- */
+  --pl-error: #e60023;
+  --pl-success: #34a853;
+
+  /* --- Brand accents --- */
+  --pl-pink: #ff2882;
+  --pl-lilac: #953bff;
+  --pl-blue: #05f0ff;
+  --pl-green: #00ff87;
+  --pl-yellow: #ebff00;
+  --pl-orange: #ff6900;
+
+  /* --- Glass / overlays --- */
+  --pl-glass: #37003c;
+}
+
+.dark {
+  --pl-surface-container: #1e0021;
+  --pl-surface: #28002b;
+  --pl-surface-high: #37003c;
+  --pl-on-surface: #ffffff;
+  --pl-on-surface-variant: #af99b1;
+  --pl-outline: #87668a;
+
+  --pl-primary: #ffffff;
+  --pl-on-primary: #37003c;
+  --pl-primary-container: #41054b;
+
+  --pl-error: #e60023;
+  --pl-success: #34a853;
+
+  --pl-pink: #ff2882;
+  --pl-lilac: #953bff;
+  --pl-blue: #05f0ff;
+  --pl-green: #00ff87;
+  --pl-yellow: #ebff00;
+  --pl-orange: #ff6900;
+
+  --pl-glass: #37003c;
+}
+
+@theme {
+  --color-pl-surface-container: var(--pl-surface-container);
+  --color-pl-surface: var(--pl-surface);
+  --color-pl-surface-high: var(--pl-surface-high);
+  --color-pl-on-surface: var(--pl-on-surface);
+  --color-pl-on-surface-variant: var(--pl-on-surface-variant);
+  --color-pl-outline: var(--pl-outline);
+
+  --color-pl-primary: var(--pl-primary);
+  --color-pl-on-primary: var(--pl-on-primary);
+  --color-pl-primary-container: var(--pl-primary-container);
+
+  --color-pl-error: var(--pl-error);
+  --color-pl-success: var(--pl-success);
+
+  --color-pl-pink: var(--pl-pink);
+  --color-pl-lilac: var(--pl-lilac);
+  --color-pl-blue: var(--pl-blue);
+  --color-pl-green: var(--pl-green);
+  --color-pl-yellow: var(--pl-yellow);
+  --color-pl-orange: var(--pl-orange);
+
+  --color-pl-glass: var(--pl-glass);
+  --color-pl-hover-surface: hsla(0, 0%, 100%, 0.05);
+}
+
 html,
 body,
 app-root {
@@ -24,8 +105,5 @@ app-root {
 
 body {
   margin: 0;
-  color-scheme: light;
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 }
