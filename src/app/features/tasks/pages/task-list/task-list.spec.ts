@@ -18,8 +18,9 @@ import {
   seedTasksInitialState,
   countByDirective,
 } from '@testing/test-utils';
+import { By } from '@angular/platform-browser';
 
-describe('TaskListComponent (load + filters + DOM)', () => {
+fdescribe('TaskListComponent (load + filters + DOM)', () => {
   let store: MockStore;
   const initTasksState = seedTasksInitialState();
   let sel: ReturnType<typeof overrideTaskSelectors>;
@@ -158,5 +159,45 @@ describe('TaskListComponent (load + filters + DOM)', () => {
 
     cmp.openCreate();
     expect(navSpy).toHaveBeenCalledWith(['/tasks/new']);
+  });
+
+  it('navigates to /tasks/:id/edit when TaskCard emits edit', () => {
+    const router = TestBed.inject(Router);
+    const navSpy = spyOn(router, 'navigate').and.returnValue(Promise.resolve(true));
+    const { fixture } = renderLoadedWith(DEMO_TASKS);
+
+    const cards = fixture.debugElement.queryAll(By.directive(TaskCardComponent));
+    const firstCard = cards[0].componentInstance as TaskCardComponent;
+    const firstTask = DEMO_TASKS[0];
+
+    firstCard.edit.emit(firstTask);
+    fixture.detectChanges();
+
+    expect(navSpy).toHaveBeenCalledWith(['/tasks', firstTask.id, 'edit']);
+  });
+
+  it('dispatches delete action when TaskCard emits deleted and list shrinks', () => {
+    const dispatchSpy = spyOn(store, 'dispatch');
+    const { fixture, cmp } = renderLoadedWith(DEMO_TASKS);
+
+    expect(cmp.filteredTasks().length).toBe(3);
+    expect(countByDirective(fixture, TaskCardComponent)).toBe(3);
+
+    const cards = fixture.debugElement.queryAll(By.directive(TaskCardComponent));
+    const secondCard = cards[1].componentInstance as TaskCardComponent;
+    const secondTaskId = DEMO_TASKS[1].id!;
+
+    secondCard.deleted.emit(secondTaskId);
+    fixture.detectChanges();
+
+    expect(dispatchSpy).toHaveBeenCalledWith(TasksActions.delete({ id: secondTaskId }));
+
+    const remaining = DEMO_TASKS.filter((t) => t.id !== secondTaskId);
+    sel.setAll(remaining);
+    sel.refresh();
+    fixture.detectChanges();
+
+    expect(cmp.filteredTasks().length).toBe(2);
+    expect(countByDirective(fixture, TaskCardComponent)).toBe(2);
   });
 });
