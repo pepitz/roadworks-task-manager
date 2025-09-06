@@ -48,8 +48,6 @@ export class AppButton {
 
   onClick(ev: MouseEvent) {
     if (this.disabled()) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
       return;
     }
     this.clicked.emit(ev);
