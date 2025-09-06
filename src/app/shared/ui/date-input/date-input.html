@@ -1,0 +1,37 @@
+<div class="relative text-[var(--pl-on-surface)]">
+  <input
+    type="text"
+    class="w-full rounded-lg border border-neutral-300 px-3 py-2 pr-12 text-sm text-inherit focus:border-blue-500 focus:ring focus:ring-blue-200"
+    [placeholder]="placeholder()"
+    [value]="ctrl.value"
+    (input)="onManualInput($any($event.target).value)"
+    (blur)="onBlur()"
+    (click)="openPicker()"
+    [disabled]="isDisabled()"
+  />
+  <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-5 w-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+      <line x1="16" y1="2" x2="16" y2="6"></line>
+      <line x1="8" y1="2" x2="8" y2="6"></line>
+      <line x1="3" y1="10" x2="21" y2="10"></line>
+    </svg>
+  </span>
+  <input
+    #native
+    type="date"
+    class="absolute inset-0 h-0 w-0 opacity-0 pointer-events-none"
+    [attr.min]="resolvedMin()"
+    [attr.lang]="'en-US'"
+    (change)="onNativePicked(native.value)"
+  />
+</div>

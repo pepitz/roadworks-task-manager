@@ -5,10 +5,8 @@
     <h2 class="text-lg font-semibold text-pl-blue">
       @if (isEdit()) { Edit Task } @else { New Task }
     </h2>
-
     <div class="flex gap-2">
       <app-button variant="outlineNeutral" type="button" (click)="cancel()">Cancel</app-button>
-
       <app-button [size]="'md'" type="button" size="sm" [disabled]="form.invalid" (click)="save()"
         >Save</app-button
       >
@@ -17,27 +15,39 @@
 
   <form [formGroup]="form" class="grid grid-cols-1 gap-5 md:grid-cols-2">
     <div class="md:col-span-2">
-      <label class="mb-1 block text-sm font-medium text-pl-primary">Title</label>
+      <label class="mb-1 block text-sm font-medium text-pl-primary">
+        Title <span class="text-[var(--pl-error)]">*</span>
+      </label>
       <input
         type="text"
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-[var(--pl-on-surface)] focus:border-blue-500 focus:ring focus:ring-blue-200"
         formControlName="title"
       />
+
+      @if (titleInvalid()) {
+      <p class="mt-1 text-xs text-[var(--pl-error)]">Required</p>
+      }
     </div>
 
     <div class="md:col-span-2">
-      <label class="mb-1 block text-sm font-medium text-pl-primary">Description</label>
+      <label class="mb-1 block text-sm font-medium text-pl-primary">
+        Description <span class="text-[var(--pl-error)]">*</span>
+      </label>
       <textarea
         rows="4"
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-[var(--pl-on-surface)] focus:border-blue-500 focus:ring focus:ring-blue-200"
         formControlName="description"
       ></textarea>
+
+      @if (descriptionInvalid()) {
+      <p class="mt-1 text-xs text-[var(--pl-error)]">Required</p>
+      }
     </div>
 
     <div>
       <label class="mb-1 block text-sm font-medium text-pl-primary">Status</label>
       <select
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-[var(--pl-on-surface)] focus:border-blue-500 focus:ring focus:ring-blue-200"
         formControlName="status"
       >
         @for (s of statusOptions; track s) {
@@ -49,10 +59,9 @@
     <div>
       <label class="mb-1 block text-sm font-medium text-pl-primary">Priority</label>
       <select
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-[var(--pl-on-surface)] focus:border-blue-500 focus:ring focus:ring-blue-200"
         formControlName="priority"
       >
-        <option [value]="''">—</option>
         @for (p of priorityOptions; track p) {
         <option [value]="p">{{ p }}</option>
         }
@@ -62,10 +71,9 @@
     <div>
       <label class="mb-1 block text-sm font-medium text-pl-primary">Category</label>
       <select
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-[var(--pl-on-surface)] focus:border-blue-500 focus:ring focus:ring-blue-200"
         formControlName="category"
       >
-        <option [value]="''">—</option>
         @for (c of categoryOptions; track c) {
         <option [value]="c">{{ c }}</option>
         }
@@ -73,12 +81,25 @@
     </div>
 
     <div>
-      <label class="mb-1 block text-sm font-medium text-pl-primary">Due Date</label>
-      <input
-        type="date"
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring focus:ring-blue-200"
+      <label class="mb-1 block text-sm font-medium text-pl-primary">
+        Due Date <span class="text-[var(--pl-error)]">*</span>
+      </label>
+
+      <app-date-input
         formControlName="dueDate"
-      />
+        [required]="true"
+        [min]="today"
+        [allowSameDay]="false"
+        placeholder="yyyy-mm-dd"
+      ></app-date-input>
+
+      @if (dueInvalid() && dueErrors()['required']) {
+      <p class="mt-1 text-xs text-[var(--pl-error)]">The date is required.</p>
+      } @if (dueInvalid() && dueErrors()['format']) {
+      <p class="mt-1 text-xs text-[var(--pl-error)]">Use format yyyy-mm-dd.</p>
+      } @if (dueInvalid() && dueErrors()['minDate']) {
+      <p class="mt-1 text-xs text-[var(--pl-error)]">Date must be after today.</p>
+      }
     </div>
   </form>
 
