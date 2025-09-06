@@ -7,21 +7,11 @@
     </h2>
 
     <div class="flex gap-2">
-      <button
-        type="button"
-        class="rounded-lg border border-pl-primary px-4 py-2 text-sm bg-pl-surface-high text-pl-primary hover:bg-pl-primary hover:text-pl-surface-high"
-        (click)="cancel()"
+      <app-button variant="outlineNeutral" type="button" (click)="cancel()">Cancel</app-button>
+
+      <app-button [size]="'md'" type="button" size="sm" [disabled]="form.invalid" (click)="save()"
+        >Save</app-button
       >
-        Cancel
-      </button>
-      <button
-        type="button"
-        class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-        [disabled]="form.invalid"
-        (click)="save()"
-      >
-        Save
-      </button>
     </div>
   </div>
 

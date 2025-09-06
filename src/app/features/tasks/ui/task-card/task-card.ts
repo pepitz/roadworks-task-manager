@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Task } from '../../../../models/task.model';
 import { TaskStatusLabelPipe } from '../task-status.pipe';
+import { AppButton } from 'src/app/shared/ui';
 
 @Component({
   selector: 'app-task-card',
   standalone: true,
-  imports: [CommonModule, TaskStatusLabelPipe],
+  imports: [TaskStatusLabelPipe, AppButton],
   templateUrl: './task-card.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

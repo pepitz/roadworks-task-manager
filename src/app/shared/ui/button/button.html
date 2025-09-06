@@ -1,0 +1,9 @@
+<button
+  [attr.type]="type()"
+  [disabled]="disabled()"
+  [attr.class]="classes()"
+  [attr.tabindex]="tabIndex() ?? -1"
+  (click)="onClick($event)"
+>
+  <ng-content></ng-content>
+</button>

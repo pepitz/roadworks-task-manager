@@ -13,11 +13,12 @@ import { TaskCategory } from '../../../../models/task-category.enum';
 
 import { TasksActions } from '../../data-access/state';
 import { selectTaskEntities, selectTasksLoaded } from '../../data-access/state/task.reducer';
+import { AppButton } from "src/app/shared/ui";
 
 @Component({
   selector: 'app-task-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, AppButton],
   templateUrl: './task-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

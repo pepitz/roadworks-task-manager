@@ -7,17 +7,17 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { authFeature } from '../../shared/auth/state/auth.reducer';
 import { AuthActions } from '../../shared/auth/state/auth.actions';
+import { AppButton } from 'src/app/shared/ui';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, AppButton],
   templateUrl: './header.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

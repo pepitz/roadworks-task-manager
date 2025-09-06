@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
+import { AppButton } from 'src/app/shared/ui';
 
 @Component({
   selector: 'app-tasks-filters',
   standalone: true,
-  imports: [CommonModule],
+  imports: [AppButton],
   templateUrl: './tasks-filters.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

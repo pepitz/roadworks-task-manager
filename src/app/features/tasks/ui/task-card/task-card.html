@@ -22,17 +22,7 @@
   </div>
 
   <div class="flex items-center gap-2">
-    <button
-      class="px-3 py-1 rounded border text-pl-blue hover:bg-pl-blue hover:text-pl-surface"
-      (click)="onEdit()"
-    >
-      Edit
-    </button>
-    <button
-      class="px-3 py-1 rounded border border-pl-pink bg-pl-pink hover:bg-pl-error hover:border-pl-error"
-      (click)="onDelete()"
-    >
-      Delete
-    </button>
+    <app-button variant="outlineBlue" size="sm" (click)="onEdit()">Edit</app-button>
+    <app-button variant="danger" size="sm" (click)="onDelete()">Delete</app-button>
   </div>
 </div>
