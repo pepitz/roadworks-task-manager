@@ -37,44 +37,22 @@
   ],
   "tasks": [
     {
-      "id": 1001,
-      "projectId": 101,
-      "title": "Cold milling km 14–17",
-      "description": "Mill existing asphalt to specified depth prior to binder course.",
-      "status": "in-progress",
-      "assignee": "Crew A",
-      "priority": "high",
-      "category": "paving",
-      "dueDate": "2025-09-05"
-    },
-    {
-      "id": 1002,
-      "title": "Binder course laying",
-      "description": "Place AC16 binder course, compact to target density, check joints.",
-      "status": "todo",
-      "priority": "medium",
-      "category": "paving",
-      "dueDate": "2025-09-01"
-    },
-    {
       "id": 1003,
-      "projectId": 102,
       "title": "Scaffolding inspection",
       "description": "Weekly inspection of scaffolding at bridge abutment prior to works.",
-      "status": "todo",
-      "assignee": "QA",
+      "status": "in-progress",
       "priority": "low",
-      "category": "inspection",
-      "dueDate": "2025-09-12"
+      "category": "earthworks",
+      "dueDate": "2025-09-25T00:00:00.000Z"
     },
     {
       "id": 1004,
-      "title": "Paveta",
-      "description": "Яко блъскане",
+      "title": "Павета",
+      "description": "Редене според план",
       "status": "completed",
       "priority": "medium",
       "category": "paving",
-      "dueDate": "2025-09-10"
+      "dueDate": "2025-09-09T00:00:00.000Z"
     },
     {
       "id": 1005,
@@ -84,6 +62,15 @@
       "priority": "high",
       "category": "earthworks",
       "dueDate": "2025-09-26"
+    },
+    {
+      "title": "Подновянане на пътни знаци път Е-80",
+      "description": "Подновянане на пътни знаци в участък Оковръстен път, възел Бояна",
+      "status": "todo",
+      "priority": "high",
+      "category": "earthworks",
+      "dueDate": "2025-09-06T00:00:00.000Z",
+      "id": 1006
     }
   ],
   "comments": []

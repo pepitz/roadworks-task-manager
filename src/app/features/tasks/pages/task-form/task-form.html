@@ -46,38 +46,30 @@
 
     <div>
       <label class="mb-1 block text-sm font-medium text-pl-primary">Status</label>
-      <select
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-[var(--pl-on-surface)] focus:border-blue-500 focus:ring focus:ring-blue-200"
+      <app-select-input
         formControlName="status"
-      >
-        @for (s of statusOptions; track s) {
-        <option [value]="s">{{ s }}</option>
-        }
-      </select>
+        [options]="statusOpts"
+        [required]="true"
+        placeholder="Select status"
+      ></app-select-input>
     </div>
 
     <div>
       <label class="mb-1 block text-sm font-medium text-pl-primary">Priority</label>
-      <select
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-[var(--pl-on-surface)] focus:border-blue-500 focus:ring focus:ring-blue-200"
+      <app-select-input
         formControlName="priority"
-      >
-        @for (p of priorityOptions; track p) {
-        <option [value]="p">{{ p }}</option>
-        }
-      </select>
+        [options]="priorityOpts"
+        placeholder="Select priority"
+      ></app-select-input>
     </div>
 
     <div>
       <label class="mb-1 block text-sm font-medium text-pl-primary">Category</label>
-      <select
-        class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-[var(--pl-on-surface)] focus:border-blue-500 focus:ring focus:ring-blue-200"
+      <app-select-input
         formControlName="category"
-      >
-        @for (c of categoryOptions; track c) {
-        <option [value]="c">{{ c }}</option>
-        }
-      </select>
+        [options]="categoryOpts"
+        placeholder="Select category"
+      ></app-select-input>
     </div>
 
     <div>

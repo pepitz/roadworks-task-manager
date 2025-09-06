@@ -10,14 +10,14 @@ import { TaskPriority } from '../../../../models/task-priority.enum';
 import { TaskCategory } from '../../../../models/task-category.enum';
 import { TasksActions } from '../../data-access/state';
 import { selectTaskEntities, selectTasksLoaded } from '../../data-access/state/task.reducer';
-import { AppButton } from 'src/app/shared/ui';
+import { AppButton, SelectInputComponent } from 'src/app/shared/ui';
 import { DateInputComponent } from 'src/app/shared/ui/date-input/date-input';
 import { isoDateValidator, todayIso } from 'src/app/shared/utilities/date/iso-date.validator';
 
 @Component({
   selector: 'app-task-form',
   standalone: true,
-  imports: [ReactiveFormsModule, AppButton, DateInputComponent],
+  imports: [ReactiveFormsModule, AppButton, DateInputComponent, SelectInputComponent],
   templateUrl: './task-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -52,6 +52,10 @@ export class TaskFormComponent {
   readonly priorityOptions = Object.values(TaskPriority) as TaskPriority[];
   readonly categoryOptions = Object.values(TaskCategory) as TaskCategory[];
   readonly today = todayIso();
+
+  readonly statusOpts = this.statusOptions.map((s) => ({ value: String(s), label: String(s) }));
+  readonly priorityOpts = this.priorityOptions.map((p) => ({ value: String(p), label: String(p) }));
+  readonly categoryOpts = this.categoryOptions.map((c) => ({ value: String(c), label: String(c) }));
 
   readonly form = new FormGroup({
     title: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
