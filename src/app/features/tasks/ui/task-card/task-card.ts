@@ -17,13 +17,17 @@ export class TaskCardComponent {
   readonly edit = output<Task>();
   readonly deleted = output<number>();
 
-  onEdit(): void {
+  onEdit(ev: MouseEvent): void {
     const t = this.task();
+
+    ev.stopPropagation();
     if (t) this.edit.emit(t);
   }
 
-  onDelete(): void {
+  onDelete(ev: MouseEvent): void {
     const t = this.task();
+
+    ev.stopPropagation();
     if (t) this.deleted.emit(t.id);
   }
 }
