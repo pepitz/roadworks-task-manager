@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Store } from '@ngrx/store';
 import {
   selectDueTodayCount,
@@ -10,7 +9,6 @@ import {
 @Component({
   selector: 'rw-dashboard',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './dashboard.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

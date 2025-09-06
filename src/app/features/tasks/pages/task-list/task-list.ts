@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
 import { Store } from '@ngrx/store';
 import { TasksContainerComponent } from '../../ui/task-container/task-container';
 import { TasksFilters } from '../../ui/tasks-filters/tasks-filters';
@@ -25,7 +24,7 @@ function todayStr(): string {
 @Component({
   selector: 'app-task-list',
   standalone: true,
-  imports: [CommonModule, TasksContainerComponent, TasksFilters],
+  imports: [TasksContainerComponent, TasksFilters],
   templateUrl: './task-list.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
