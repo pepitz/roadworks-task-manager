@@ -1,59 +1,79 @@
 # RoadworksTaskManager
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.1.
+Lightweight task manager for roadworks teams. Create, edit, filter, and track tasks with a clean, responsive UI.
 
-## Development server
+## How the app works
 
-To start a local development server, run:
+Tasks list: searchable and filterable grid of task cards.
 
-```bash
-ng serve
-```
+Filters: custom dropdowns (status/priority/category) + date range. Reset clears all.
+
+Create/Edit: standalone form with required Title, Description, and Due Date (ISO yyyy-mm-dd), plus status/priority/category.
+
+Delete: via button on the card.
+
+For Tablet/Desktop view there are links to the app sections Dashboard and Tasks
+
+In Mobile view, you have to click the "hamburger icon" (Menu button) in the header top left to open the sidedrawer in order ro navigate the above sections.
+
+## Tech stack
+
+Angular 20 (standalone components, modern @if/@for, signals)
+
+NgRx (Store, Effects, Entity)
+
+Tailwind CSS v4 (+ project color tokens --pl-\*)
+
+HttpClient with auth guard/interceptor (mocked in dev)
+
+Tests: Jasmine + Karma
+
+Testing Mocks: MSW (Mock Server Worker)
+
+## Project layout (high level)
+
+src/app
+  config/                 # API base config
+  layout/                 # header, sidebar, shell
+  models/                 # Task model + enums
+  features/tasks
+    data-access/          # NgRx actions/reducer/effects + service
+    pages/                # task-list, task-form, task-shell
+    ui/                   # task-card, tasks-filters, etc.
+  shared
+    auth/                 # guard, interceptor, store, effects
+    ui/                   # button, date-input, select-input
+    utilities/date/       # iso-date.validator.ts
+msw/                      # mock handlers
+mocks/                    # json-server fallback
+
+## Prerequisites
+
+Node 22.19
+
+npm 10+
+
+## Setup & run
+
+npm ci
+npm start # ng serve, dev server at <http://localhost:4200>
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+## Scripts
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+npm start # dev
+npm run build # production build
+ng test # unit tests
+ng test:cov # coverage
 
-```bash
-ng generate component component-name
-```
+## Mock API
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Out of the box the app uses MSW (Mock Service Worker).
+If you prefer a local REST stub:
 
 ```bash
-ng build
+node mocks/server.js     # http://localhost:3000
+# dev server already proxies /api → :3000 (see proxy.conf.json)
+
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
