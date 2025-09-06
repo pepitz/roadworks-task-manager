@@ -1,20 +1,6 @@
-@use '@angular/material' as mat;
 @use 'sass:meta';
 
 @include meta.load-css('tailwindcss');
-
-:root {
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
-  );
-}
 
 :root {
   /* --- Core surfaces/text --- */

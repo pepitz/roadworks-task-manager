@@ -1,4 +1,3 @@
-// src/app/shared/auth/auth.interceptor.spec.ts
 import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { HttpRequest, HttpResponse, type HttpEvent } from '@angular/common/http';
