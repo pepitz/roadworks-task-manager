@@ -36,23 +36,25 @@
       ></app-select-input>
     </div>
 
-    <input
-      class="border rounded-lg px-3 py-2"
-      type="date"
-      [value]="fromDate()"
-      (input)="fromDateChange.emit($any($event.target).value)"
-    />
-    <input
-      class="border rounded-lg px-3 py-2"
-      type="date"
-      [value]="toDate()"
-      (input)="toDateChange.emit($any($event.target).value)"
-    />
+    <div class="min-w-[190px]">
+      <app-date-input
+        [ngModel]="fromDate()"
+        (ngModelChange)="fromDateChange.emit($event)"
+        [placeholder]="'yyyy-mm-dd'"
+        [allowSameDay]="true"
+      ></app-date-input>
+    </div>
 
-    <app-button
-      variant="outlineNeutral"
-      type="button"
-      (click)="$event.stopPropagation(); resetClicked.emit()"
+    <div class="min-w-[190px]">
+      <app-date-input
+        [ngModel]="toDate()"
+        (ngModelChange)="toDateChange.emit($event)"
+        [placeholder]="'yyyy-mm-dd'"
+        [allowSameDay]="true"
+      ></app-date-input>
+    </div>
+
+    <app-button variant="outlineNeutral" type="reset" (click)="resetClicked.emit()"
       >Reset</app-button
     >
   </div>

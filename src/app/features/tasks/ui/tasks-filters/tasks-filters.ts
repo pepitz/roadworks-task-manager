@@ -1,12 +1,16 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AppButton } from 'src/app/shared/ui';
-import { SelectInputComponent, SelectOption } from 'src/app/shared/ui/select-input/select-input';
+import {
+  AppButton,
+  SelectInputComponent,
+  SelectOption,
+  DateInputComponent,
+} from 'src/app/shared/ui';
 
 @Component({
   selector: 'app-tasks-filters',
   standalone: true,
-  imports: [FormsModule, AppButton, SelectInputComponent],
+  imports: [FormsModule, AppButton, SelectInputComponent, DateInputComponent],
   templateUrl: './tasks-filters.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
