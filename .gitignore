@@ -29,10 +29,12 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
+.angular
 /.angular/cache
 .sass-cache/
 /connect.lock
 /coverage
+coverage
 /libpeerconnection.log
 testem.log
 /typings
