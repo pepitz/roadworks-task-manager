@@ -12,6 +12,8 @@ Create/Edit: standalone form with required Title, Description, and Due Date (ISO
 
 Delete: via button on the card.
 
+Dashboard section # at /dashboard - provides KPI (summary of tasks by status)
+
 For Tablet/Desktop view there are links to the app sections Dashboard and Tasks
 
 In Mobile view, you have to click the "hamburger icon" (Menu button) in the header top left to open the sidedrawer in order ro navigate the above sections.
@@ -33,19 +35,19 @@ Testing Mocks: MSW (Mock Server Worker)
 ## Project layout (high level)
 
 src/app
-  config/                 # API base config
-  layout/                 # header, sidebar, shell
-  models/                 # Task model + enums
-  features/tasks
-    data-access/          # NgRx actions/reducer/effects + service
-    pages/                # task-list, task-form, task-shell
-    ui/                   # task-card, tasks-filters, etc.
-  shared
-    auth/                 # guard, interceptor, store, effects
-    ui/                   # button, date-input, select-input
-    utilities/date/       # iso-date.validator.ts
-msw/                      # mock handlers
-mocks/                    # json-server fallback
+config/ # API base config
+layout/ # header, sidebar, shell
+models/ # Task model + enums
+features/tasks
+data-access/ # NgRx actions/reducer/effects + service
+pages/ # task-list, task-form, task-shell
+ui/ # task-card, tasks-filters, etc.
+shared
+auth/ # guard, interceptor, store, effects
+ui/ # button, date-input, select-input
+utilities/date/ # iso-date.validator.ts
+msw/ # mock handlers
+mocks/ # json-server fallback
 
 ## Prerequisites
 
@@ -55,8 +57,13 @@ npm 10+
 
 ## Setup & run
 
-npm ci
-npm start # ng serve, dev server at <http://localhost:4200>
+Open a Terminal window from the root folder (roadworks-task-manager):
+
+npm install # Run to install all the project.json dependencies
+
+npm run mock:api # The command will spin-up the json-server
+
+npm run start # ng serve, dev server at <http://localhost:4200>
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
