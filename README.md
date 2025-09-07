@@ -4,6 +4,14 @@ Lightweight task manager for roadworks teams. Create, edit, filter, and track ta
 
 ## How the app works
 
+Open a web browser of your choice and navigate to <http://localhost:4200>
+
+The app will open (please make sure that you follow the commands in order in Setup and Run below )
+
+The Signin page will ask you to Login or if it is your first visit to switch with the button to Register
+
+Enter in both cases a valid email (could be <user@test.com>) and 6 char password. Once in the app you will have access to the information below.
+
 Tasks list: searchable and filterable grid of task cards.
 
 Filters: custom dropdowns (status/priority/category) + date range. Reset clears all.
